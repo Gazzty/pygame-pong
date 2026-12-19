@@ -13,7 +13,9 @@ mov_speed = 35
 
 ball_diameter = 15
 ball_direction = 'R'
-ball_speed = 40
+ball_speed_y = 10
+ball_direction_y = 'D'
+ball_direction_x = ''
 
 # Print initial position
 # Player 1
@@ -60,19 +62,25 @@ while True:
     elif ball_rect.x < player2_rect.x:
             player2_rect.x -= mov_speed
 
-    # Emulate small movement TEST
+    # Ball movement
+    if ball_direction_y == 'D':
+        if (ball_rect.x >= player1_rect.x
+            and ball_rect.x <= player1_rect.x + player_width
+            and ball_rect.y >= player1_rect.y - player_height):
+            ball_direction_y = 'U'
 
-    if ball_direction == 'L':
-        if ball_rect.x > 0:
-            ball_rect.x -= ball_speed
-        else:
-            ball_direction = 'R'
-    elif ball_direction == 'R':
-        if ball_rect.x < screen.get_width() - ball_speed:
-            ball_rect.x += ball_speed
-        else:
-            ball_direction = 'L'
+    elif ball_direction_y == 'U':
+        if (ball_rect.x >= player2_rect.x
+            and ball_rect.x <= player2_rect.x + player_width
+            and ball_rect.y <= player2_rect.y + player_height):
+            ball_direction_y = 'D'
+        
     
+    if ball_direction_y == 'U':
+        ball_rect.y -= ball_speed_y
+    elif ball_direction_y == 'D':
+        ball_rect.y += ball_speed_y
+
     # Redraw players and screen
     screen.fill("black")
     pygame.draw.rect(screen, black_color, player1_rect)
