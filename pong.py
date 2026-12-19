@@ -14,6 +14,7 @@ mov_speed = 35
 ball_diameter = 15
 ball_direction = 'R'
 ball_speed_y = 10
+ball_speed_x = 5
 ball_direction_y = 'D'
 ball_direction_x = ''
 
@@ -62,12 +63,21 @@ while True:
     elif ball_rect.x < player2_rect.x:
             player2_rect.x -= mov_speed
 
-    # Ball movement
+    # Ball movement (UP DOWN)
     if ball_direction_y == 'D':
         if (ball_rect.x >= player1_rect.x
             and ball_rect.x <= player1_rect.x + player_width
             and ball_rect.y >= player1_rect.y - player_height):
             ball_direction_y = 'U'
+
+            if (ball_rect.x >= player1_rect.x
+                    and ball_rect.x <= (player1_rect.x + player_width / 3)):
+                ball_direction_x = 'L'
+            elif ((ball_rect.x >= player1_rect.x + player_width / 3 * 2)
+                  and (ball_rect.x <= player1_rect.x + player_width)):
+                ball_direction_x = 'R'
+            else:
+                ball_direction_x = ''
 
     elif ball_direction_y == 'U':
         if (ball_rect.x >= player2_rect.x
@@ -80,6 +90,14 @@ while True:
         ball_rect.y -= ball_speed_y
     elif ball_direction_y == 'D':
         ball_rect.y += ball_speed_y
+    
+    if ball_direction_x == 'R':
+        ball_rect.x += ball_speed_x
+    elif ball_direction_x == 'L':
+        ball_rect.x -= ball_speed_x
+    else:
+        ball_rect.x = ball_rect.x
+
 
     # Redraw players and screen
     screen.fill("black")
