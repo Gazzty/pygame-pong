@@ -9,7 +9,11 @@ black_color = (255, 255, 255)
 
 player_height = 40
 player_width = 175
+mov_speed = 35
+
 ball_diameter = 15
+ball_direction = 'R'
+ball_speed = 40
 
 # Print initial position
 # Player 1
@@ -30,7 +34,7 @@ player2_rect = pygame.Rect(
 pygame.draw.rect(screen, (255, 255, 255), player2_rect)
 
 # Ball
-pygame.draw.circle(
+ball_rect = pygame.draw.circle(
     screen,
     (255,  255, 255),
     (screen.get_width() / 2 - ball_diameter / 2, screen.get_height() / 2 - ball_diameter / 2),
@@ -44,22 +48,40 @@ while True:
             raise SystemExit
 
         if event.type == pygame.KEYDOWN:
-            # Movement
+            # Player movement
             if event.key == pygame.K_LEFT and player1_rect.x > 0:
-                player1_rect.x -= 50
+                player1_rect.x -= mov_speed
             elif event.key == pygame.K_RIGHT and player1_rect.x + player_width < screen.get_width():
-                player1_rect.x += 50
+                player1_rect.x += mov_speed
 
+    # PC movement
+    if ball_rect.x > player2_rect.x:
+        player2_rect.x += mov_speed
+    elif ball_rect.x < player2_rect.x:
+            player2_rect.x -= mov_speed
 
+    # Emulate small movement TEST
+
+    if ball_direction == 'L':
+        if ball_rect.x > 0:
+            ball_rect.x -= ball_speed
+        else:
+            ball_direction = 'R'
+    elif ball_direction == 'R':
+        if ball_rect.x < screen.get_width() - ball_speed:
+            ball_rect.x += ball_speed
+        else:
+            ball_direction = 'L'
+    
     # Redraw players and screen
     screen.fill("black")
     pygame.draw.rect(screen, black_color, player1_rect)
     pygame.draw.rect(screen, black_color, player2_rect)
-    pygame.draw.circle(
+    ball_rect = pygame.draw.circle(
         screen,
         (255,  255, 255),
-        (screen.get_width() / 2 - ball_diameter / 2, screen.get_height() / 2 - ball_diameter / 2),
+        (ball_rect.x + ball_diameter, ball_rect.y + ball_diameter),
         ball_diameter
     )
     pygame.display.flip()
-    clock.tick(60)
+    clock.tick(30)
